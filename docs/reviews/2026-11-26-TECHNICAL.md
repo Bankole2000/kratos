@@ -5,7 +5,7 @@
 - Date: 2026-11-26
 - Verdict: Approved (approved as drafted by the reviewer: every item not flagged or changed was accepted in bulk)
 - Coverage: 123 of 123 items decided; 4 need action; 0 added; 0 with placeholder values
-- Review status: Partially applied (3 of 4; the "State" entry needs the owner's answer). Approved as drafted, so Status set to Approved (TECHNICAL 1.3)
+- Review status: Applied (4 of 4; the "State" entry was answered in TECHNICAL 1.4 and accepted in docs/reviews/2026-11-29-TECHNICAL.md). Approved as drafted, so Status set to Approved (TECHNICAL 1.3)
 
 > For agents: apply every entry under "Action required", "Added items" and "Placeholder values" to `docs/TECHNICAL.md`, then replace each "Resolution: pending" with what you did (or why not). Set "Review status" to Applied when all entries are resolved, or Partially applied otherwise. Leave accepted items unchanged. Line numbers refer to the document as reviewed; find items by ID or text if it has changed. Follow AGENTS.md "Applying doc reviews".
 
@@ -65,7 +65,7 @@ Original:
 
 **Suggested change:** Depends on the kind of change, minor, major, or breaking
 
-Resolution: Not applied: "State" here means where the infrastructure tool keeps its state file (e.g. a remote backend), not the kind of change, so the suggestion does not answer it. Left TBD; asked the owner.
+Resolution: Not applied: "State" here means where the infrastructure tool keeps its state file (e.g. a remote backend), not the kind of change, so the suggestion does not answer it. Left TBD; asked the owner. Later answered in TECHNICAL 1.4 (no state while hosting is on Railway; decided with ADR-002 if an infrastructure-as-code tool is adopted) and accepted by the owner on 2026-11-29 (docs/reviews/2026-11-29-TECHNICAL.md).
 
 ## Added items (0)
 

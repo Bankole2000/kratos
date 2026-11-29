@@ -1,6 +1,6 @@
 # Development Roadmap
 
-Status: In review | Owner: @Bankole2000 | Version: 1.6 | Last updated: 2026-11-26
+Status: Approved | Owner: @Bankole2000 | Version: 1.6 | Last updated: 2026-11-29
 References: FEATURES.md, PRD.md, DESIGN.md, TECHNICAL.md, TESTING.md, platform-core.md section 7
 
 ## Milestones
@@ -56,4 +56,4 @@ Only M0 is planned in detail. Later milestones are broken down once the previous
 - Reconcile scope changes with FEATURES.md and the approved PRD before generating new tasks.
 
 ## Approval
-Approved by @Bankole2000 on 2026-11-25, revision 1.0, to start building. Approved as drafted without an item-by-item review; sections are revisited when the milestone that needs them is planned, and open TBDs stay open decisions. Revision 1.1 adds project components (PRD OD-007), approved as drafted by @Bankole2000 on 2026-11-25. Revision 1.6 adds the template's planning rules (approved features only, wave contracts). Revision 1.5 makes milestones sets of journeys (Journeys column), adds PRD FR-043 to FR-049 to the exit criteria and a Features column to the work breakdown; it is in review.
+Approved by @Bankole2000 on 2026-11-25, revision 1.0, to start building. Approved as drafted without an item-by-item review; sections are revisited when the milestone that needs them is planned, and open TBDs stay open decisions. Revision 1.1 adds project components (PRD OD-007), approved as drafted by @Bankole2000 on 2026-11-25. Revision 1.6 adds the template's planning rules (approved features only, wave contracts). Revision 1.5 makes milestones sets of journeys (Journeys column), adds PRD FR-043 to FR-049 to the exit criteria and a Features column to the work breakdown. Revision 1.6 approved as drafted by @Bankole2000 on 2026-11-29 (docs/reviews/2026-11-29-ROADMAP.md).
