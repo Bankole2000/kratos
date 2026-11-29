@@ -1,6 +1,6 @@
 # Technical Specification
 
-Status: In review | Owner: @Bankole2000 | Version: 1.5 | Last updated: 2026-11-28
+Status: Approved | Owner: @Bankole2000 | Version: 1.5 | Last updated: 2026-11-29
 References: PRD.md, DESIGN.md, platform-core.md (guiding principles, SDK specification)
 
 ## Architecture overview
@@ -193,4 +193,4 @@ Decisions marked Accepted were made in platform-core.md and need only confirmati
 
 ## Open decisions and approval
 Open: D3 to D6 (platform-core.md section 8), OD-003 (PRD.md), ADR-002, ADR-008, ADR-010, and the installed-client support window.
-Approval: Approved by @Bankole2000 on 2026-11-25, revision 1.0, to start building. Approved as drafted without an item-by-item review; sections are revisited when the milestone that needs them is planned, and open TBDs stay open decisions. Revision 1.1 adds project components (PRD OD-007), approved as drafted by @Bankole2000 on 2026-11-25. Revision 1.2 records the Vuetify 4 decision (PRD OD-008); its review is pending. Revision 1.3: approved as drafted by @Bankole2000 on 2026-11-26 (docs/reviews/2026-11-26-TECHNICAL.md), with hosting on Railway (D1) and a 3-month support window. Revision 1.4 adds the Local development section (ports, host, database, CORS); it is in review. Revision 1.5 records D7, D8, OD-001 and OD-004 (issue #51): the scopes in the API table, the scope check and the default expiry settings; it is in review.
+Approval: Approved by @Bankole2000 on 2026-11-25, revision 1.0, to start building. Approved as drafted without an item-by-item review; sections are revisited when the milestone that needs them is planned, and open TBDs stay open decisions. Revision 1.1 adds project components (PRD OD-007), approved as drafted by @Bankole2000 on 2026-11-25. Revision 1.2 records the Vuetify 4 decision (PRD OD-008); its review is pending. Revision 1.3: approved as drafted by @Bankole2000 on 2026-11-26 (docs/reviews/2026-11-26-TECHNICAL.md), with hosting on Railway (D1) and a 3-month support window. Revision 1.4 adds the Local development section (ports, host, database, CORS); it is in review. Revision 1.5 records D7, D8, OD-001 and OD-004 (issue #51): the scopes in the API table, the scope check and the default expiry settings. Revision 1.5 approved as drafted by @Bankole2000 on 2026-11-29 (docs/reviews/2026-11-29-TECHNICAL.md); it includes the Local development section added in 1.4.
