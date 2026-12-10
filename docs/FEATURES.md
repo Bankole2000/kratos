@@ -2,6 +2,7 @@
 
 Status: Approved | Owner: @Bankole2000 | Version: 0.4 | Last updated: 2026-11-26
 References: PRD.md (requirements FR-, business rules BR-), platform-core.md section 5 (feature areas F1 to F22), ROADMAP.md (milestones)
+<!-- review:ignore-columns Requirements, Status -->
 
 ## How this file works
 This file is the list of everything the product lets someone do. It feeds the PRD and the other documents: when it changes, the PRD requirements, TECHNICAL, TESTING and ROADMAP are updated to match, and they refer back to these IDs.
@@ -13,7 +14,7 @@ This file is the list of everything the product lets someone do. It feeds the PR
 5. **Effective priority** is the lower of the feature's priority and its surface's priority (a Must feature on a Should surface is a Should there).
 6. **IDs are stable:** never renumber or reuse them. Mark removed items `out-of-scope` instead of deleting them. `FT-` is used for features because `F1` to `F22` are already the feature areas in platform-core.md.
 7. Only humans approve. Agents add new ideas as `proposed` and never change a status.
-8. **Adding features:** open this file in `tools/doc-reviewer.html` and use "+ Add". "Build from lists" picks the user, action, resource, surfaces and journey from dropdowns ("+ New" adds a list item on the spot); "Describe in words" takes a sentence that an agent turns into a row.
+8. **Adding features:** open this file in `tools/doc-reviewer.html`, choose Review and use "+ Add item". "Build from lists" picks the user, action, resource, surfaces and journey from dropdowns ("+ New" adds a list item on the spot); "Describe in words" takes a sentence that an agent turns into a row.
 9. **Generated columns:** the Requirements column (from the PRD), the journeys' Milestone column (from ROADMAP.md) and the coverage matrix are written by `node scripts/check-features.mjs --write`. Don't edit them by hand; CI fails when they are out of date.
 
 ## Users

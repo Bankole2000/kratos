@@ -25,6 +25,10 @@ const COMMAND_RULES = [
     'approving journeys and milestones is a human action',
   ],
   [
+    /\bscripts[\\/]agent(\.mjs)?["']?\s+release\b/,
+    'releasing a claimed task (deleting its branch) is a human action',
+  ],
+  [
     /\bgit\s+push\b.*(\s|:|\/)(main|master)(\s|$)/,
     'never push to the default branch; open a pull request',
   ],
