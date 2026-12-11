@@ -16,7 +16,6 @@ This repository was created from an idea-to-MVP starter kit for solo developers 
 7. Ask a planning agent to generate issues for the first milestone. Review and approve each issue before execution.
 8. Implement, test, review, merge and deploy incrementally.
 
-Tip: keep a pristine copy of the kit as a GitHub template repository (Settings → Template repository) so new projects start from "Use this template".
 
 ## Repository layout
 Platform Core's layout (created in M0; `apps/mcp` and `sdks/python` come later):
@@ -75,12 +74,12 @@ App, package and infra folders are created by M0 tasks, not shipped empty. The w
 ## Reviewing documents
 Documents drafted or changed by an agent are reviewed by a human with `tools/doc-reviewer.html`:
 
-1. Open `tools/doc-reviewer.html` in a browser (Chrome or Edge can save files directly; other browsers download them), choose **Open project folder** and select the repository root.
-2. Fill in **Project setup** first: project name, repository, owners, apps and conventions. These facts are used across many files, including CODEOWNERS, CI and the GitHub setup script; the repository and default branch are detected from `.git` where possible.
-3. Go through each document: flag or modify what needs to change, fill in short placeholders (commands, names, URLs), add missing items, and give the document a verdict. You don't have to open every item: **✓ Accept rest** (or **✓ All** next to a section heading, or **✓ Accept all** on a document's card) accepts everything you haven't decided on, and the review file notes how many items were accepted that way. Open placeholders are highlighted red; those answered by setup or filled in turn green. Progress is saved in the browser, so you can stop and come back.
-4. Choose **Export reviews**. The setup and each reviewed document get one file in `docs/reviews/` (e.g. `2026-11-25-project-setup.md`, `2026-11-25-PRD.md`); a document whose review hasn't changed since its last file is not saved again. Commit them.
-5. Ask the agent to apply open reviews. It edits the documents and records a resolution for each entry (see AGENTS.md, "Applying doc reviews").
-6. Repeat until the verdict is Approved, then set the document's Status to Approved.
+1. Run `node tools/review.mjs`. It opens the doc reviewer in your browser, straight onto the documents: `README.md`, `AGENTS.md`, `docs/*.md` and the saved reviews in `docs/reviews/` (shown read-only). Documents are read fresh every time you press **reload**, and reviews save straight into `docs/reviews/`, in any browser. The groups and folders are set at the top of `tools/build-bundle.mjs`; add more there (e.g. an `experiments/` group). Type your name at the top so your reviews record it. (Without the server: run `node tools/build-bundle.mjs` and open `tools/doc-reviewer.html` from disk; Chrome and Edge then ask once for the project folder when saving.)
+2. Fill in **Project setup** first: project name, repository, owners, apps and conventions. These facts are used across many files, including CODEOWNERS, CI and the GitHub setup script; the repository and default branch are detected from `.git` where possible. They answer the matching placeholders in every document.
+3. Each document card has **Read** and **Review**. **Read** shows the document rendered, with contents, search, Mermaid diagrams and working links between documents; double-click a paragraph, row or list item (or use its **Review** button) to decide on it. **Review** goes item by item (keys `1` `2` `3` decide, arrows move, `A` adds an item). Only what changed is shown: items you accepted in an earlier review and that are unchanged since are carried forward (the review files in `docs/reviews/` record them), and boilerplate (the document header, introduction, "How this file works", "Approval") is approved with the document. Items that need a decision, and items the agent asks you to look at, come first ("Decisions first"; switch to "Document order" in the review header). Flag or modify what needs to change, fill in short placeholders (commands, names, URLs), add missing items, and give the document a verdict. Open placeholders are highlighted; those answered by setup or filled in turn green. **More options** on a card holds the bulk actions: **✓ Accept rest** accepts everything you haven't decided on (also in the review header, and **✓ All** next to a section heading; the review file notes how many items were accepted that way), **Approve as drafted** accepts everything undecided and sets the verdict to Approved in one step (the agent then records that approval in the document), and **Review everything** shows every item again. In `FEATURES.md`, **+ Add item** builds a feature from the lists with dropdowns ("+ New" adds a user, action, resource, surface or journey) or takes one described in words. Progress is saved in the browser, so you can stop and come back.
+4. Open **Export reviews**. The setup and each reviewed document get one file for `docs/reviews/` (e.g. `2026-11-25-project-setup.md`, `2026-11-25-PRD.md`). **Save** writes it there; a document whose review asks for nothing new since its last file is not saved again. **Submit as pull request** (shown once the repository is known) opens GitHub with the file ready in `docs/reviews/`: choose *Create a new branch… and start a pull request*, or *Propose changes* without write access; long reviews are copied to the clipboard to paste in. Or **Download** the files and move them into `docs/reviews/`. Commit them (or merge the pull request).
+5. The editor agent in `scripts/agent swarm` applies open reviews (or ask an agent to). It edits the documents, records a resolution for each entry (see AGENTS.md, "Applying doc reviews") and opens a pull request, which you review and merge: document changes are high risk.
+6. Repeat until the verdict is Approved. A verdict of Approved with changes counts as approval once the agent has applied every requested change as written; the agent then sets Status to Approved.
 
 To avoid holding up building, the owner may approve a document as drafted and review its sections when the milestone that needs them is planned; the Approval section records which was done.
 
@@ -96,6 +95,14 @@ This table is the single source of truth for project commands. Other documents a
 CI (`.github/workflows/ci.yml`, since TASK-010) runs these commands on every PR for the parts it changes, so every row is checked by CI. Start Postgres first with `docker compose up -d` and run the api migrations (see Local development); `cargo test -p api` needs it running and `DATABASE_URL` in the root `.env`.
 
 Install everything (repo root): `pnpm install` (Cargo fetches Rust dependencies on first build). Format everything: `pnpm format`.
+
+Repository scripts:
+- Review documents: `node tools/review.mjs` (the doc reviewer, live, saving into `docs/reviews/`)
+- Setup status and the next step: `scripts/agent doctor`
+- Agent workflow: `scripts/agent <command>` (or `node scripts/agent.mjs`; in cmd or PowerShell, `scripts\agent.cmd`); `scripts/agent help` lists the commands (docs/GITHUB.md, Agent workflow)
+- Run agents: `scripts/agent swarm --wait 120` (workers, reviewers, fixers and editors), or one loop: `scripts/agent loop --role work --name worker-1` (docs/GITHUB.md, Running agents)
+- What needs you: `scripts/agent digest` (`--watch 300` to keep it open), or the "[Digest] Needs me" issue
+- Tidy up and catch stalled work: `scripts/agent cleanup`
 
 | App | Run locally | Test | E2E | Lint | Typecheck | Build | Migrations |
 |---|---|---|---|---|---|---|---|

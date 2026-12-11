@@ -7,6 +7,8 @@ Implement approved work for Platform Core (code name kratos). Read README.md and
 - Planning: translate approved requirements into scoped issues with `scripts/agent plan`; never self-approve.
 - Implementation: claim approved, unblocked tasks with `scripts/agent next` and `claim`; implement and open PRs.
 - Review: check scope, acceptance criteria, tests and risks; report findings.
+- Fixing: take stuck PRs (merge conflicts, failed CI, requested changes) with `scripts/agent fix-next` and finish with `scripts/agent fixed`.
+- Editing: apply committed document reviews with `scripts/agent apply-next` (Applying doc reviews, below).
 - Human: approve requirements and the spec documents (which approve the work they describe), journeys they don't cover (`scripts/agent approve-journey`), sensitive decisions, high-risk merges and production releases.
 
 ## Creating issues (planning)
@@ -20,7 +22,7 @@ GitHub applies issue templates only in the web UI. Issues created through the AP
 - Approval is per journey: approved documents approve the tasks they cover, and the owner approves the rest (docs/GITHUB.md, Journey approval). Put anything the owner must decide in the plan's "questions"; that journey then waits for the owner.
 
 ## Applying doc reviews
-Humans review documents with `tools/doc-reviewer.html`, which writes one file per document to `docs/reviews/`. When asked to apply reviews:
+Humans review documents with `tools/doc-reviewer.html` (`node tools/review.mjs`), which writes one file per document to `docs/reviews/`. An editor agent takes the open ones with `scripts/agent apply-next`; when you are asked to apply reviews, or given that brief:
 1. Find review files whose "Review status" is Open (or Partially applied).
 2. Apply the project setup review (`*-project-setup.md`) first, since other reviews may rely on its facts, then a FEATURES.md review, since the PRD and the other documents follow from it. For each entry under its "Where to apply", update that file: replace the matching placeholders and expand per-app tables, columns, CI jobs, CODEOWNERS lines and labels to exactly the listed apps. Running `setup-github.sh` changes GitHub itself; do it only with explicit authorization, otherwise leave that entry for the human.
 3. For each entry under "Action required", "Added items" and "Placeholder values", change the named document as the reviewer asked. Placeholder values replace the exact placeholder named, in the named table column where one is given. Locate items by ID, or by the quoted text if there is no ID; line numbers are only a hint, since the document may have changed since the review.
@@ -28,6 +30,12 @@ Humans review documents with `tools/doc-reviewer.html`, which writes one file pe
 5. Do not change items listed under "Accepted", except in a `docs/FEATURES.md` review: there, set Status to `approved` for every accepted feature that was `proposed` (accepting a `deferred` or `out-of-scope` feature keeps its status) and `deferred` for every deferred one. Add the rows the reviewer built from the lists exactly as given; write features described in words as rows with status `proposed`, reusing existing list items where they fit. Then update the PRD (its Features column), TESTING and ROADMAP to match the approved features, and run `node scripts/check-features.mjs --write`. Fill in "Unfilled placeholders" only where the review or other approved documents give you the answer; otherwise leave them for the human.
 6. Update the document header: bump Version and Last updated. Set Status to Approved only when a review file approves it: verdict Approved, or verdict Approved with changes once every requested change is applied as written (owner, 2026-11-26). If any requested change is not applied as written, Status stays In review. Write in the Approval section "Revision <n> approved by <reviewer> on <date> (docs/reviews/<review file>)". A review whose verdict the reviewer set with "Approve as drafted" approves it too (write "Approved as drafted by …" instead). Never write an approval line without such a review file.
 7. Set the review file's "Review status" to Applied, or Partially applied if any entry is unresolved. Never delete review files; they are the audit trail.
+8. Remove from the document's `<!-- review:focus … -->` line the items this review decided (delete the line when it is empty). Never edit the `review-baseline` comment at the end of a review file: the reviewer uses it to show only what changed next time.
+
+When you change a document that a human will review, keep reviews short:
+- Put a `<!-- review:focus FR-012, OBJ-001, "quoted text" -->` line under its header listing the items that need the reviewer's judgment (new or changed meaning, new decisions, anything you were unsure of), at most about ten. The reviewer shows them first. Leave mechanical edits (renumbering, links, generated columns) out of it.
+- List the same items in the PR description under "Please look at".
+- Columns that scripts write are named in a `<!-- review:ignore-columns … -->` line, so changing them doesn't put rows back in review.
 
 ## Execution rules
 1. Read PRD, design, technical specification, roadmap, testing and GitHub protocol as relevant.
@@ -56,7 +64,7 @@ Humans review documents with `tools/doc-reviewer.html`, which writes one file pe
 - Releases: never push release tags, trigger the release workflow, approve a deployment environment or handle signing material. Those are human release steps (docs/DEPLOYMENT.md).
 
 ## Responding to review
-- When Human Review = Changes Requested, a PR receives requested changes, or an agent review says "Request changes": set Status = In Progress, address each comment (or reply explaining why not), re-run validation, then set Status = In Review again.
+- When Human Review = Changes Requested, a PR receives requested changes, or an agent review says "Request changes": set Status = In Progress, address each comment (or reply explaining why not), re-run validation, then set Status = In Review again. Fixer agents do this through `scripts/agent fix-next` and `scripts/agent fixed <pr> --summary "<what changed>"`, which set the Status for you; the same goes for merge conflicts (merge the default branch in; never rebase) and failed CI checks. If a fix needs the owner, run `scripts/agent fixed <pr> --handover "<what is needed>"`.
 - Do not resolve review threads opened by humans; let the reviewer resolve them.
 
 ## Review output
