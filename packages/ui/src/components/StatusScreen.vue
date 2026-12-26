@@ -47,7 +47,7 @@ const view = computed(() => {
             <v-progress-circular v-if="mounted" indeterminate size="32" aria-label="Loading" />
             <span v-else class="platform-status__spinner-slot" aria-hidden="true" />
           </template>
-          <v-icon v-else :icon="view.icon ?? undefined" :color="view.color" size="32" />
+          <v-icon v-else :icon="view.icon!" :color="view.color!" size="32" />
         </template>
         <v-card-title role="status" aria-live="polite" class="text-wrap">
           {{ view.title }}
